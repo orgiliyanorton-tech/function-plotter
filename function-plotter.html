@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="dark">
+<title>منحنی | رسم و تحلیل تابع</title>
+<style>
+:root{--bg:#0b101b;--panel:#111a2a;--line:#27344a;--fg:#f1f5fc;--muted:#a8b6cd;--green:#63f4c5;--violet:#d0b0ff;--amber:#ffcb82}*{box-sizing:border-box}body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 78% 0%,#172743 0,transparent 48%),var(--bg);color:var(--fg);font:15px/1.7 Tahoma,Arial,sans-serif}button,input{font:inherit}button{cursor:pointer}button:focus-visible,input:focus-visible,summary:focus-visible,canvas:focus-visible{outline:2px solid var(--green);outline-offset:3px}button{transition:background .2s,border-color .2s,transform .2s}button:active{transform:scale(.97)}.wrap{width:min(1380px,calc(100% - 44px));margin:auto}.top{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:22px 0;border-bottom:1px solid var(--line)}.brand{display:flex;align-items:center;gap:10px;font-weight:700;font-size:19px}.logo{display:grid;place-items:center;width:39px;height:39px;background:#1d3d40;border:1px solid #3b6b65;border-radius:12px;color:var(--green)}.tag,.pill{color:var(--green);background:#153732;border:1px solid #28564e;border-radius:99px;font-size:11px;padding:3px 10px;white-space:nowrap}.hero{padding:30px 0 23px}.eyebrow{font-size:12px;color:var(--green);font-weight:bold}h1{font-size:clamp(27px,5vw,48px);letter-spacing:-.05em;margin:3px 0 1px;line-height:1.45}.hero p,.muted{color:var(--muted)}.hero p{margin:4px 0 0}.layout{display:grid;grid-template-columns:minmax(0,2.15fr) minmax(290px,1fr);gap:16px;align-items:start}.card{background:color-mix(in srgb,var(--panel) 94%,transparent);border:1px solid var(--line);border-radius:19px;box-shadow:0 12px 38px #060a1452;min-width:0}.plot{padding:16px}.plot-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px;flex-wrap:wrap}.plot h2,.side h2{font-size:16px;margin:0}.sub{color:var(--muted);font-size:11px;margin:1px 0 0}.tools{display:flex;gap:5px;direction:ltr}.icon,.chip{border:1px solid var(--line);background:#192438;color:var(--fg);border-radius:8px}.icon{width:34px;height:34px;padding:0;font-size:18px;line-height:1}.icon:hover,.chip:hover{background:#253c51;border-color:#519681}.viewport{position:relative;overflow:hidden;border:1px solid #253750;border-radius:12px;background:#0b1322}.viewport canvas{display:block;width:100%;height:clamp(300px,52vh,510px);touch-action:none;cursor:crosshair}.viewport canvas.drag{cursor:grabbing;touch-action:none}.legend{display:flex;gap:12px 18px;flex-wrap:wrap;color:var(--muted);font-size:11px;padding:12px 2px 0}.legend span{display:flex;align-items:center;gap:6px}.dot{width:7px;height:7px;border-radius:50%;display:inline-block;background:var(--green)}.dot.turn{background:var(--amber)}.dot.inf{background:var(--violet)}.dot.zero{background:#a4c9ff}.tip{position:absolute;top:9px;left:9px;pointer-events:none;background:#111e31ee;border:1px solid var(--line);padding:4px 8px;border-radius:7px;color:var(--fg);font:12px/1.5 monospace;direction:ltr}.side{display:grid;gap:12px}.input-card,.analysis{padding:15px}form{margin-top:10px}.inputrow{display:flex;gap:6px;direction:ltr;align-items:stretch}.expr{display:flex;align-items:center;min-width:0;flex:1;background:#0c1422;border:1px solid #344762;border-radius:9px;padding:0 8px;color:var(--green);gap:5px;font:14px monospace}.expr:focus-within{border-color:var(--green)}.expr input{width:100%;min-width:0;border:0;background:transparent;color:var(--fg);height:39px;font:15px monospace;outline:none}.expr input:focus-visible{outline:none}.submit{background:var(--green);border:0;color:#092721;border-radius:9px;padding:0 11px;font-weight:bold;font-size:12px;white-space:nowrap}.submit:hover{background:#a3ffe2}.samples{display:flex;flex-wrap:wrap;gap:5px;margin-top:8px}.chip{font:12px monospace;padding:5px 7px;direction:ltr}.chip.active{border-color:#478f7e;color:var(--green)}details{font-size:11px;color:var(--muted);margin-top:8px}summary{cursor:pointer}.error{color:#ffb7bf;font-size:12px;margin:4px 0 0}.an-head{display:flex;justify-content:space-between;align-items:center;gap:5px;margin-bottom:7px}.an-head .pill{color:#c6d8f5;background:#1c2b42;border-color:#354964}.row{padding:7px 0;border-top:1px solid var(--line);display:grid;grid-template-columns:minmax(68px,.7fr) minmax(0,1.3fr);gap:8px;align-items:baseline}.row dt{color:var(--muted);font-size:12px}.row dd{margin:0;overflow-wrap:anywhere;font:12px/1.55 monospace;text-align:left;color:#eff6ff}.row dd[dir=rtl]{font:11px/1.7 Tahoma,sans-serif;text-align:right;color:var(--muted)}dl{margin:0}footer{color:var(--muted);font-size:11px;padding:13px 1px 22px}.in{animation:fade .32s ease both}@keyframes fade{from{opacity:.4;transform:translateY(4px)}to{opacity:1;transform:none}}@media(max-width:850px){.layout{grid-template-columns:minmax(0,1fr)}.side{grid-row:1;display:contents}.input-card{grid-row:1}.analysis{grid-row:3}.wrap{width:calc(100% - 24px)}.hero{padding:19px 0 15px}}@media(max-width:420px){.plot,.input-card,.analysis{padding:10px}.viewport canvas{height:310px}.top{padding:13px 0}.tag{font-size:10px}}@media(prefers-reduced-motion:reduce){*,*::after,*::before{animation:none!important;transition:none!important}}
+/* Project preference: bundled IRANSansX, then bundled Vazirmatn. */
+@font-face{font-family:IRANSansX;src:url('./fonts/IRANSansX-Regular.woff2') format('woff2'),local('IRANSansX Regular'),local('IRANSansX-Regular'),local('IRANSansX');font-weight:400;font-display:swap}
+@font-face{font-family:IRANSansX;src:url('./fonts/IRANSansX-DemiBold.woff2') format('woff2'),local('IRANSansX DemiBold'),local('IRANSansX-DemiBold');font-weight:600;font-display:swap}
+@font-face{font-family:IRANSansX;src:url('./fonts/IRANSansX-Bold.woff2') format('woff2'),local('IRANSansX Bold'),local('IRANSansX-Bold');font-weight:700;font-display:swap}
+@font-face{font-family:IRANSansX;src:url('./fonts/IRANSansX-ExtraBold.woff2') format('woff2'),local('IRANSansX ExtraBold'),local('IRANSansX-ExtraBold');font-weight:800;font-display:swap}
+@font-face{font-family:Vazirmatn;src:url('./fonts/Vazirmatn.woff2') format('woff2'),local('Vazirmatn');font-weight:100 900;font-display:swap}
+:root{--ui:IRANSansX,Vazirmatn,Tahoma,Arial,sans-serif}
+body,.row dd[dir=rtl]{font-family:var(--ui)}h1{letter-spacing:normal}
+.tools{flex-wrap:wrap}.icon{width:44px;height:44px}.submit{min-height:44px}.expr input{height:44px;font-size:16px}
+.viewport canvas{touch-action:pan-y pinch-zoom}.viewport canvas.pan-on{touch-action:none;cursor:grab}.viewport canvas.drag{cursor:grabbing}.viewport canvas.snapped:not(.drag){cursor:pointer}
+.pan-toggle{display:none;align-items:center;justify-content:center;gap:5px;width:auto;min-width:44px;padding:0 10px;font:600 12px var(--ui)}.pan-toggle[aria-pressed=true]{background:#153c37;border-color:#539f89;color:var(--green)}
+.tip{display:grid;gap:5px;width:max-content;max-width:calc(100% - 16px);padding:7px 10px;border-radius:11px;background:#101d31f5;border-color:#52647d;box-shadow:0 5px 18px #070b16a0;direction:rtl;font:13px/1.5 var(--ui);z-index:1}.tip[hidden]{display:none}.tip strong{color:var(--marker,var(--fg));font-weight:700;overflow-wrap:anywhere}.coords{display:flex;gap:5px;direction:ltr;flex-wrap:wrap}.coords bdi{background:#23324a;border-radius:6px;padding:2px 6px;font:13px/1.5 ui-monospace,monospace}.tip:not(.selected) strong{display:none}
+.inspect{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-top:10px}.inspect .sub{font-size:12px;flex:1 1 165px}.stepper{display:flex;gap:4px;direction:ltr}.stepper .icon{line-height:1}.icon:disabled{opacity:.38;cursor:default}.touch-hint{display:none}.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+@media(max-width:850px){.input-card{grid-column:1}.plot{grid-column:1;grid-row:2}.analysis{grid-column:1}.hero p{font-size:14px}.samples{flex-wrap:nowrap;overflow-x:auto;padding:3px 2px 6px;scroll-padding-inline:4px}.chip{flex:none;min-height:44px;padding-inline:10px}.submit{padding-inline:15px;font-size:14px}summary{padding-block:6px}.viewport canvas{height:clamp(270px,51svh,450px)}.plot-head{gap:6px}.legend{gap:6px 12px}.row{padding-block:10px}.row dt,.row dd[dir=rtl]{font-size:13px}}
+@media(hover:none),(pointer:coarse),(any-pointer:coarse){.pan-toggle{display:inline-flex}.mouse-hint{display:none}.touch-hint{display:inline}}
+/* Charcoal surfaces and a single warm accent, inspired by the reference. */
+:root{--bg:#111213;--panel:#18191c;--line:#2d2e32;--fg:#f2f2f3;--muted:#b2b2b8;--accent:#ff6c24;--accent-soft:#ff9b64;--green:var(--accent-soft);--violet:#d6b4ff;--amber:#ffe191}
+html{scroll-padding-top:84px}
+body{background:var(--bg);font-size:15px}
+.wrap{width:min(1240px,calc(100% - 64px))}
+.masthead{position:sticky;top:0;z-index:3;border-bottom:1px solid var(--line);background:#18191bf5;backdrop-filter:blur(14px)}
+.top{min-height:66px;padding:8px 0;border:0;gap:24px}
+.brand{flex:none;color:var(--fg);text-decoration:none;line-height:1.4}
+.brand small{display:block;color:var(--muted);font-size:11px;font-weight:400}
+.logo{width:40px;height:40px;border-radius:50%;background:#241a15;border-color:#6a412b;color:var(--accent-soft)}
+.nav{display:flex;gap:22px;margin-inline-end:auto;font-size:13px}
+.nav a{padding-block:10px;color:var(--muted);text-decoration:none}.nav a:hover{color:var(--accent-soft)}
+.quick,.submit{display:inline-flex;align-items:center;justify-content:center;gap:9px;min-height:44px;padding-inline:15px;border-radius:8px;background:var(--accent);color:#17100b;font-weight:800;font-size:13px;text-decoration:none;white-space:nowrap;box-shadow:0 4px 14px #ff611f26}
+.quick:hover,.submit:hover{background:#ff8a4c}.quick svg{flex:none}
+a:focus-visible{outline:2px solid var(--accent-soft);outline-offset:4px}
+.hero{padding:44px 0 28px}.eyebrow{display:inline-flex;align-items:center;gap:7px;color:var(--muted);border:1px solid var(--line);background:var(--panel);border-radius:7px;padding:3px 9px;font-weight:500}.eyebrow svg{color:var(--accent-soft)}
+h1{margin:10px 0 5px;font-size:clamp(28px,4vw,46px);font-weight:800;line-height:1.38}h1 span{color:var(--accent)}.hero p{font-size:14px;max-width:58ch}
+.layout{grid-template-columns:minmax(310px,1fr) minmax(0,1.9fr);gap:18px}.plot{grid-column:2;grid-row:1}.side{grid-column:1;grid-row:1;gap:14px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:18px;box-shadow:0 12px 24px #0002}.plot,.input-card,.analysis{padding:17px}
+.plot h2,.side h2{font-size:17px}.plot-head h2::before,.side h2::before{content:'';display:inline-block;width:3px;height:.8em;border-radius:2px;background:var(--accent);margin-inline-end:8px;vertical-align:-.02em}
+.icon,.chip{background:#121315;border-color:#35363a}.icon:enabled:hover,.chip:hover,.chip.active,.pan-toggle[aria-pressed=true]{background:#28201b;border-color:#9e5732;color:var(--accent-soft)}
+.viewport{border-color:#303135;background:#111214}.viewport canvas{height:clamp(315px,48vh,520px)}
+.dot{background:#ff8a4c}.dot.turn{background:var(--amber)}.dot.inf{background:var(--violet)}.dot.zero{background:#a7ccff}
+.tip{background:#1b1c20f7;border-color:#55555a;box-shadow:0 5px 18px #0009}.coords bdi{background:#2b2c31}
+.expr{background:#111214;border-color:#3e3f44;color:var(--accent-soft)}.expr:focus-within{border-color:var(--accent)}
+.pill,.an-head .pill{background:#121315;border-color:#37383d;color:var(--muted);border-radius:7px}.row dd{color:var(--fg)}.analysis>p{margin-top:10px}
+.inspect{border-bottom:1px solid var(--line);padding-bottom:9px}.legend{font-size:12px}
+footer{margin-top:22px;border-top:1px solid var(--line);padding:14px 0 22px}
+@media(max-width:850px){.wrap{width:calc(100% - 32px)}.layout{grid-template-columns:minmax(0,1fr);gap:12px}.plot{grid-column:1;grid-row:2}.hero{padding:28px 0 18px}.nav{gap:12px}.viewport canvas{height:clamp(270px,49svh,450px)}}
+@media(max-width:520px){.wrap{width:calc(100% - 24px)}.top{min-height:60px;justify-content:space-between;gap:8px}.nav{display:none}.brand{font-size:16px}.logo{width:35px;height:35px}.quick{padding-inline:11px}.hero p{font-size:13px}.plot,.input-card,.analysis{padding:12px}.card{border-radius:14px}}
+</style>
+</head>
+<body>
+<header class="masthead"><div class="wrap top"><a class="brand" href="#intro"><span class="logo"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M3 17c4 0 4-10 8-10s4 10 7 10c2 0 3-2 3-5" stroke-linecap="round"/></svg></span><span>منحنی<small>رسم و تحلیل تابع</small></span></a><nav class="nav" aria-label="بخش‌های صفحه"><a href="#plot-title">نمودار</a><a href="#analysis-title">مشخصات تابع</a><a id="help-link" href="#help">راهنمای ورود تابع</a></nav><a class="quick" href="#formula">شروع رسم <svg viewBox="0 0 20 20" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 10H4m5-5-5 5 5 5"/></svg></a></div></header>
+<div class="wrap">
+<section class="hero" id="intro" aria-labelledby="page-title"><div class="eyebrow"><svg viewBox="0 0 20 20" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v14h14M6 13l4-5 3 2 4-5"/></svg> آزمایشگاه تابع</div><h1 id="page-title">از فرمول تا <span>نمودار تابع</span></h1><p>تابع را بنویس و روی نمودار تعاملی، دامنه و برد، ریشه‌ها، کمینه و بیشینه و نقاط عطف را بررسی کن.</p></section>
+<main class="layout">
+<section class="card plot" aria-labelledby="plot-title"><div class="plot-head"><div><h2 id="plot-title">نمودار تابع</h2><p class="sub" id="window-label"></p></div><div class="tools"><button type="button" id="out" class="icon" aria-label="کوچک‌نمایی" title="کوچک‌نمایی">−</button><button type="button" id="in" class="icon" aria-label="بزرگ‌نمایی" title="بزرگ‌نمایی">+</button><button type="button" id="pan" class="icon pan-toggle" aria-label="حالت جابه‌جایی نمودار" aria-pressed="false" aria-controls="graph"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v18M3 12h18M9 6l3-3 3 3M9 18l3 3 3-3M6 9l-3 3 3 3M18 9l3 3-3 3"/></svg> جابه‌جایی</button><button type="button" id="reset" class="icon" aria-label="بازگشت به نمای اولیه" title="بازگشت به نمای اولیه">↺</button></div></div><div class="viewport"><canvas id="graph" tabindex="0" aria-label="نمودار تابع" aria-describedby="gesture-hint">نمودار تابع؛ مشخصات عددی در بخش تحلیل آمده‌اند.</canvas><div id="tip" class="tip" hidden aria-hidden="true"><strong id="tip-name"></strong><span class="coords"><bdi id="tip-x"></bdi><bdi id="tip-y"></bdi></span></div></div><div class="inspect"><p class="sub" id="gesture-hint"><span class="mouse-hint">ماوس را نزدیک نقطه ببر؛ برای جابه‌جایی، بکش یا از کلیدهای جهت استفاده کن.</span><span class="touch-hint" id="touch-hint">نزدیک یک نقطه بزن؛ برای کشیدن نمودار، «جابه‌جایی» را روشن کن.</span></p><div class="stepper" aria-label="انتخاب نقطه روی نمودار"><button type="button" id="prev-point" class="icon" aria-label="نقطهٔ قبلی (سمت چپ)" title="نقطهٔ قبلی">‹</button><button type="button" id="next-point" class="icon" aria-label="نقطهٔ بعدی (سمت راست)" title="نقطهٔ بعدی">›</button></div></div><span id="point-status" class="sr-only" role="status"></span><div class="legend"><span><i class="dot"></i>تابع</span><span><i class="dot zero"></i>ریشه</span><span><i class="dot turn"></i>اکسترمم محلی</span><span><i class="dot inf"></i>نقطهٔ عطف</span></div></section>
+<aside class="side">
+<section class="card input-card"><h2><label for="formula">تابع ورودی</label></h2><form id="form"><div class="inputrow"><div class="expr"><span aria-hidden="true">f(x)=</span><input id="formula" type="text" value="x^3 - 3x" required maxlength="180" autocomplete="off" autocapitalize="off" enterkeyhint="go" spellcheck="false" aria-describedby="help err"></div><button type="submit" class="submit">رسم تابع</button></div><p class="error" id="err" role="alert" hidden></p></form><div class="samples" aria-label="نمونهٔ تابع"><button class="chip" data-value="x^3 - 3x">x³ − 3x</button><button class="chip" data-value="sin(x)">sin(x)</button><button class="chip" data-value="1/x">1/x</button><button class="chip" data-value="sqrt(4-x^2)">√(4 − x²)</button><button class="chip" data-value="x^2 - 4">x² − 4</button><button class="chip" data-value="ln(x)">ln(x)</button></div><details id="help"><summary>راهنمای نوشتن تابع</summary><span dir="ltr">x, pi, e, +, -, *, /, ^, sin, cos, tan, sqrt, abs, exp, ln, log</span> — زاویه برحسب رادیان است. <bdi>log</bdi> پایهٔ ۱۰ است. توان اعشاریِ مثبت روی پایهٔ نامنفی و توان اعشاریِ منفی یا متغیر روی پایهٔ مثبت محاسبه می‌شود. برای نوشتن ضرب می‌توان از <bdi>2x</bdi> یا <bdi>2*x</bdi> استفاده کرد.</details></section>
+<section class="card analysis" aria-labelledby="analysis-title"><div class="an-head"><h2 id="analysis-title">مشخصات تابع</h2><span class="pill">کلی و در بازهٔ نما</span></div><dl id="results" aria-live="polite"></dl><p class="sub">ریشه‌ها، اکسترمم‌های محلی و عطف‌ها در بازهٔ افقی نمودار جست‌وجو می‌شوند. روش عددی ممکن است نقاط بسیار نزدیک یا تغییرات سریع را پیدا نکند.</p></section>
+</aside>
+</main>
+<footer>نشانگرها بر اساس تحلیل عددیِ بازهٔ افقی نمودار رسم می‌شوند.</footer>
+</div>
+<script>
+'use strict';
+const $=id=>document.getElementById(id), PI=Math.PI, inf=Infinity;
+const math={sin:Math.sin,cos:Math.cos,tan:u=>Math.abs(Math.cos(u))<1e-14?NaN:Math.tan(u),sqrt:Math.sqrt,abs:Math.abs,exp:Math.exp,ln:Math.log,log:Math.log10};
+const has=k=>Object.hasOwn(math,k);
+function parse(text){
+ text=text.toLowerCase().replace(/[۰-۹٠-٩]/g,c=>String(c.charCodeAt(0)-(c.charCodeAt(0)>=0x6f0?0x6f0:0x660))).replace(/[−–]/g,'-').replace(/[×·]/g,'*').replace(/÷/g,'/').replace(/π/g,'pi').replace(/٫/g,'.').replace(/²/g,'^2').replace(/³/g,'^3').replace(/√/g,'sqrt');
+ const tokens=[]; let i=0;
+ while(i<text.length){if(/\s/.test(text[i])){i++;continue}const m=/^(?:\d+(?:\.\d*)?|\.\d+)(?:e[+-]?\d+)?|^(?:sqrt|sin|cos|tan|abs|exp|log|ln|pi|x|e)|^[+\-*/^()]/.exec(text.slice(i));if(!m)throw Error('نویسه یا نام تابع نامعتبر است.');tokens.push(m[0]);i+=m[0].length}
+ let p=0;const number=t=>t!==undefined&&/^[\d.]/.test(t);
+ const expr=(min=0)=>{let t=tokens[p++], n;
+ if(number(t)){if(!Number.isFinite(Number(t)))throw Error('عدد از محدودهٔ قابل محاسبه خارج است.');n={k:'n',v:Number(t)}}else if(t==='pi'||t==='e')n={k:'n',v:t==='pi'?PI:Math.E};else if(t==='x')n={k:'x'};else if(t==='('||has(t)){if(t!=='('&&tokens[p++]!=='(')throw Error('آرگومان تابع را داخل پرانتز بنویس.');let a=expr();if(tokens[p++]!==')')throw Error('پرانتز بسته جا افتاده است.');n=t==='('?a:{k:t,a}}else if(t==='-'||t==='+'){let a=expr(30);n=t==='-'?{k:'neg',a}:a}else throw Error('در این بخش باید عدد، x یا یک تابع بنویسی.');
+ while(p<tokens.length){let k=tokens[p]; const implicit=k==='('||k==='x'||k==='pi'||k==='e'||has(k);if(implicit)k='*';let bnd=k==='+'||k==='-'?10:k==='*'||k==='/'?20:k==='^'?40:0;if(!bnd||bnd<min)break;if(!implicit)p++;n={k,a:n,b:expr(k==='^'?bnd:bnd+1)}}return n};
+ const tree=expr();if(p!==tokens.length)throw Error('عبارت کامل نیست یا عملگری جا افتاده است.');return tree;
+}
+// Each node evaluates to [value, first derivative, second derivative].
+const bad=()=>[NaN,NaN,NaN];
+function jet(t,x){const {k,a,b,v}=t;if(k==='n')return [v,0,0];if(k==='x')return [x,1,0];const A=jet(a,x), [u,d,dd]=A;if(!Number.isFinite(u))return bad();const chain=(y,p,q)=>[y,p*d,q*d*d+p*dd];if(k==='neg')return [-u,-d,-dd];
+ if(k==='sin')return chain(Math.sin(u),Math.cos(u),-Math.sin(u));if(k==='cos')return chain(Math.cos(u),-Math.sin(u),-Math.cos(u));if(k==='tan'){let z=math.tan(u),p=1+z*z;return chain(z,p,2*z*p)}if(k==='exp'){let z=Math.exp(u);return chain(z,z,z)}if(k==='sqrt'){let z=Math.sqrt(u);return u===0?[0,NaN,NaN]:chain(z,1/(2*z),-1/(4*z**3))}if(k==='abs')return u===0?[0,NaN,NaN]:chain(Math.abs(u),Math.sign(u),0);if(k==='ln'||k==='log'){const q=k==='log'?Math.LN10:1;return u>0?chain(Math.log(u)/q,1/(q*u),-1/(q*u*u)):bad()}
+ const B=jet(b,x), [w,h,hh]=B;if(!Number.isFinite(w))return bad();const mul=([a,b,c],[d,e,f])=>[a*d,b*d+a*e,c*d+2*b*e+a*f];
+ if(k==='+')return [u+w,d+h,dd+hh];if(k==='-')return [u-w,d-h,dd-hh];if(k==='*')return mul(A,B);if(k==='/'){if(w===0)return bad();const q=removable(t);if(q){if(x===q.x)return bad();const d=q.p.slice(1).map((v,i)=>v*(i+1));return [peval(q.p,x),peval(d,x),peval(d.slice(1).map((v,i)=>v*(i+1)),x)]}return mul(A,[1/w,-h/w**2,2*h*h/w**3-hh/w**2])}
+ const p=constant(b);if(p!==null){if(p===0)return u===0?bad():[1,0,0];if(p===1)return A;if(p===2)return mul(A,A);if(u<0&&!Number.isInteger(p)||u===0&&p<0)return bad();return chain(u**p,p*u**(p-1),p*(p-1)*u**(p-2))}
+ if(u<=0)return bad();const z=u**w,l=Math.log(u),s=h*l+w*d/u,ss=hh*l+2*h*d/u+w*(dd/u-(d/u)**2);return [z,z*s,z*(ss+s*s)];
+}
+// Constant folding never discards holes in a variable expression.
+const constants=new WeakMap();
+function constant(t){if(constants.has(t))return constants.get(t);let v=null;if(t.k==='n')v=t.v;else if(t.k!=='x'&&constant(t.a)!==null&&(!t.b||constant(t.b)!==null)){v=jet(t,0)[0];if(!Number.isFinite(v))v=null}constants.set(t,v);return v}
+const polynomials=new WeakMap();
+function poly(t){if(polynomials.has(t))return polynomials.get(t);const z=constant(t);let r=null;if(z!==null)r=[z];else if(t.k==='x')r=[0,1];else if(['neg','+','-','*','^','/'].includes(t.k)){
+ const a=poly(t.a),b=t.b&&poly(t.b);
+ if(a){if(t.k==='neg')r=a.map(x=>-x);else if(b){if(t.k==='+'||t.k==='-')r=Array.from({length:Math.max(a.length,b.length)},(_,i)=>(a[i]??0)+(t.k==='+'?1:-1)*(b[i]??0));else if(t.k==='*')r=product(a,b);else if(t.k==='/'&&b.length===1&&b[0]!==0)r=a.map(v=>v/b[0]);else if(t.k==='^'&&b.length===1&&Number.isInteger(b[0])&&b[0]>0&&b[0]<=24){r=[1];for(let j=0;j<b[0]&&r;j++)r=product(r,a)}}}}
+ if(r){while(r.length>1&&r[r.length-1]===0)r.pop();if(!r.every(Number.isFinite))r=null}polynomials.set(t,r);return r;
+}
+function product(a,b){if(a.length+b.length>26)return null;const r=new Array(a.length+b.length-1).fill(0);for(let i=0;i<a.length;i++)for(let j=0;j<b.length;j++)r[i+j]+=a[i]*b[j];return r}
+// Intervals use [left, right, leftClosed, rightClosed]. null means not determined.
+const cancelled=new WeakMap();
+function removable(t){if(cancelled.has(t))return cancelled.get(t);const a=poly(t.a),b=poly(t.b);let result=null;
+ if(a&&b?.length===2&&a.length>=2){const x=-b[0]/b[1],r=[...a],p=[];for(let i=a.length-1;i>=1;i--){p[i-1]=r[i]/b[1];r[i-1]-=p[i-1]*b[0]}if(r[0]===0&&Number.isFinite(x)&&p.every(Number.isFinite))result={x,p}}
+ cancelled.set(t,result);return result;
+}
+const all=[[-inf,inf,false,false]], I=(a,b,l=false,r=false)=>[a,b,l,r];
+function intersect(A,B){if(A?.length===0||B?.length===0)return [];if(!A||!B)return null;const out=[];for(const [a,b,l,r] of A)for(const [c,d,m,n] of B){const x=Math.max(a,c),y=Math.min(b,d),left=(x!==a||l)&&(x!==c||m),right=(y!==b||r)&&(y!==d||n);if(x<y||x===y&&left&&right)out.push(I(x,y,left,right))}return out}
+function roots2(p){const [c,b=0,a=0]=p;if(!a)return b?[-c/b]:[];const D=b*b-4*a*c;if(!Number.isFinite(D))return null;if(D<0)return [];if(D===0)return [-b/(2*a)];const q=-(b+(b<0?-1:1)*Math.sqrt(D))/2;const rs=[q/a,c/q].sort((a,b)=>a-b);return rs.every(Number.isFinite)?rs:null}
+function restrict(t,how){const p=poly(t);if(!p||p.length>3)return null;const ok=y=>how==='neq'?y!==0:how==='ge'?y>=0:y>0;if(p.length===1)return ok(p[0])?all:[];const roots=roots2(p);if(!roots||!roots.every(Number.isFinite))return null;const top=p.at(-1), result=[], cuts=[-inf,...roots,inf];for(let i=0;i<cuts.length-1;i++){const a=cuts[i],b=cuts[i+1];const sign=Math.sign(top)*(p.length===2&&i===0||p.length===3&&roots.length===2&&i===1?-1:1);if(ok(sign))result.push(I(a,b,how==='ge'&&a!==-inf,how==='ge'&&b!==inf));else if(how==='ge'&&a!==-inf)result.push(I(a,a,true,true))}
+ if(how==='ge'&&roots.length&& !result.some(([a,b])=>a<=roots.at(-1)&&roots.at(-1)<=b))result.push(I(roots.at(-1),roots.at(-1),true,true));return merge(result);
+}
+function merge(list){const out=[];for(const [a,b,l,r] of list){const last=out.at(-1);if(last&&last[1]===a&&(last[3]||l)){last[1]=b;last[3]=r}else out.push(I(a,b,l,r))}return out}
+function domain(t){const p=poly(t);if(p)return all;if(t.k==='n'||t.k==='x')return all;const {k,a,b}=t;const base=b?intersect(domain(a),domain(b)):domain(a);if(base?.length===0)return [];const val=constant(a);if(!b&&val!==null){if(k==='tan')return Number.isNaN(math.tan(val))?[]:base;if(k==='sqrt')return val<0?[]:base;if(k==='ln'||k==='log')return val<=0?[]:base}if(k==='tan')return null;if(k==='/')return intersect(base,restrict(b,'neq'));if(k==='sqrt')return intersect(base,restrict(a,'ge'));if(k==='ln'||k==='log')return intersect(base,restrict(a,'gt'));if(k==='^'){const p=constant(b);return intersect(base,p!==null&&Number.isInteger(p)?p<=0?restrict(a,'neq'):all:restrict(a,p!==null&&p>0?'ge':'gt'))}return base}
+const fmt=x=>x===inf?'∞':x===-inf?'−∞':Object.is(x,-0)||x===0?'0':String(Number(x.toPrecision(7))).replace(/^-/, '−');
+const range=A=>A.length===0?'∅':A.length===1&&A[0][0]===-inf&&A[0][1]===inf?'ℝ':A.map(([a,b,l,r])=>a===b?`{${fmt(a)}}`:`${l?'[':'('}${fmt(a)}, ${fmt(b)}${r?']':')'}`).join(' ∪ ');
+const point=(x,y)=>`(${fmt(x)}, ${fmt(y)})`;
+const peval=(p,x)=>p.reduceRight((v,c)=>v*x+c,0);
+function roots3(p){if(p.length<=3)return roots2(p);const q=p.map(c=>c/p[3]);const limit=1+Math.max(...q.slice(0,3).map(Math.abs));const extrema=roots2([q[1],2*q[2],3]);if(!extrema||!Number.isFinite(limit))return null;
+ const cuts=[-limit,...extrema.filter(x=>Math.abs(x)<limit),limit], roots=[];
+ for(let i=1;i<cuts.length;i++){let l=cuts[i-1],r=cuts[i],u=peval(q,l),v=peval(q,r);if(!Number.isFinite(u)||!Number.isFinite(v))return null;if(u===0)roots.push(l);if(v===0||u===0||Math.sign(u)===Math.sign(v))continue;for(let j=0;j<180;j++){const m=l/2+r/2, y=peval(q,m);if(m===l||m===r||y===0){l=r=m;break}if(Math.sign(u)===Math.sign(y))l=m;else r=m}roots.push(l/2+r/2)}
+ if(peval(q,limit)===0)roots.push(limit);return roots;
+}
+function globalInfo(t,D){
+ const {k,a,b}=t,p=poly(t), aa=a&&poly(a), bb=b&&poly(b);let R=null,min=null,max=null;
+ if(D?.length===0)return {R:[],min:'ندارد',max:'ندارد'};
+ if(p?.length===1){R=[I(p[0],p[0],true,true)];min=max=`y = ${fmt(p[0])}`}
+ else if(p?.length===2||p&&p.length%2===0){R=all;min=max='ندارد'}
+ else if(p?.length===3||p?.length===5){const up=p.at(-1)>0; if(up)max='ندارد';else min='ندارد';const xs=roots3(p.slice(1).map((v,i)=>v*(i+1)));const candidates=xs?.map(x=>[x,peval(p,x)]).filter(pair=>pair.every(Number.isFinite));if(candidates?.length&&candidates.length===xs.length){const best=candidates.reduce((a,b)=>(up?b[1]<a[1]:b[1]>a[1])?b:a),y=best[1];const approx=p.length===5?'≈ ':'';if(up){R=[I(y,inf,true)];min=approx+point(...best)}else{R=[I(-inf,y,false,true)];max=approx+point(...best)}}}
+ else if(p&&p.length>3){if(p.at(-1)>0)max='ندارد';else min='ندارد'}
+ else if(aa?.length===2&&['sin','cos','tan','abs','exp','ln','log','sqrt'].includes(k)){
+  const x=-aa[0]/aa[1];
+  if(k==='sin'||k==='cos'){R=[I(-1,1,true,true)];min='y = −1';max='y = 1'}else if(['tan','ln','log'].includes(k)){R=all;min=max='ندارد'}else if(k==='exp'){R=[I(0,inf)];min=max='ندارد'}else{R=[I(0,inf,true)];min=point(x,0);max='ندارد'}
+ }else if(k==='sqrt'&&aa?.length===3&&D){const x=-aa[1]/(2*aa[2]), top=aa[0]+x*(aa[1]+x*aa[2]);if(Number.isFinite(x)&&Number.isFinite(top)){
+  if(aa[2]<0&&top>=0){R=[I(0,Math.sqrt(top),true,true)];max=point(x,Math.sqrt(top));min='y = 0'}else if(aa[2]>0){const y=Math.sqrt(Math.max(top,0));R=[I(y,inf,true)];min=top>=0?point(x,y):'y = 0';max='ندارد'}
+ }}else if(k==='exp'&&aa){const inner=globalInfo(a,all);if(inner.R){const [l,r,lc,rc]=inner.R[0];if((l===-inf||Math.exp(l)>0)&&(r===inf||Number.isFinite(Math.exp(r)))){R=[I(Math.exp(l),Math.exp(r),lc,rc)];min=lc?`y = ${fmt(Math.exp(l))}`:'ندارد';max=rc?`y = ${fmt(Math.exp(r))}`:'ندارد'}}
+ }else if(k==='/'&&aa?.length===3&&bb?.length===2&&D&&removable(t)){const hole=removable(t),y=peval(hole.p,hole.x);if(Number.isFinite(y)){R=[I(-inf,y),I(y,inf)];min=max='ندارد'}}
+ else if(k==='/'&&aa?.length<=2&&bb?.length===2&&D){const c=(aa[1]??0)/bb[1];if(aa[0]*bb[1]===bb[0]*(aa[1]??0)){R=[I(c,c,true,true)];min=max=`y = ${fmt(c)}`}else{R=[I(-inf,c),I(c,inf)];min=max='ندارد'}}
+ else if(k==='/'&&aa?.length===1&&bb?.length===3&&D){const c=aa[0],x=-bb[1]/(2*bb[2]), v=peval(bb,x), y=c/v;
+  if(c===0){R=[I(0,0,true,true)];min=max='y = 0'}else if(Number.isFinite(x)&&(v===0||Number.isFinite(y))){const positive=c*bb[2]>0;
+  if(v===0){R=positive?[I(0,inf)]:[I(-inf,0)];min=max='ندارد'}else if(v*bb[2]>0){R=positive?[I(0,y,false,true)]:[I(y,0,true)];min=positive?'ندارد':point(x,y);max=positive?point(x,y):'ندارد'}else {R=positive?[I(-inf,y,false,true),I(0,inf)]:[I(-inf,0),I(y,inf,true)];min=max='ندارد'}}}
+ return {R,min,max,approx:!!R&&(p?.length===5||k==='exp'&&aa?.length===5)};
+}
+function evalAt(x){return jet(tree,x)[0]}
+function samples(lo,hi,D,g){
+ const n=1250, step=(hi-lo)/n, data=[];for(let i=0;i<=n;i++){const x=i===n/2?(lo/2+hi/2):lo+(hi-lo)*(i/n);data.push([x,...jet(tree,x)])}
+ // Refine sign changes. Validate continuity before accepting roots or derivative events.
+ const points=[];const add=(type,x,y)=>{if(Number.isFinite(y)&&!points.some(p=>p.type===type&&Math.abs(p.x-x)<step*.005))points.push({type,x,y})};
+ const flat=D?.some(([a,b])=>a<b&&a<hi&&b>lo)&&g.R?.length===1&&g.R[0][0]===0&&g.R[0][1]===0; if(flat)return {points,flat};
+ const p=poly(tree), exact=p&&p.length<=4?roots3(p):null;if(exact)for(const x of exact)if(x>=lo&&x<=hi)add('zero',x,0);
+ function scan(test,type){for(let i=1;i<data.length;i++){
+  const A=data[i-1],B=data[i];if(!Number.isFinite(A[test])||!Number.isFinite(B[test])||A[test]===0&&B[test]===0)continue;
+  if(B[test]!==0&&A[test]!==0&&Math.sign(A[test])===Math.sign(B[test]))continue;
+  let l=A[0],r=B[0], x, ok=true;const sign=Math.sign(A[test]);if(A[test]===0)x=l;else if(B[test]===0)x=r;else{for(let j=0;j<42;j++){const m=(l+r)/2,y=jet(tree,m)[test-1];if(!Number.isFinite(y)){if(test===2&&Number.isFinite(evalAt(m))){l=r=m;break}ok=false;break}if(y===0){l=r=m;break}if(Math.sign(y)===sign)l=m;else r=m}x=(l+r)/2}if(!ok)continue;
+  const e=Math.max(step*.0002,Number.EPSILON*Math.max(1,Math.abs(x))*64),L=jet(tree,x-e),R=jet(tree,x+e), LL=evalAt(x-e/10),RR=evalAt(x+e/10), y=evalAt(x);
+  if(![y,L[0],R[0],LL,RR].every(Number.isFinite))continue;
+  let dif=Math.max(Math.abs(L[0]-y),Math.abs(R[0]-y));if(Math.max(Math.abs(LL-y),Math.abs(RR-y))>Math.max(dif*.75,1e-12*Math.abs(y)))continue;
+  if(test===1){if(Math.abs(y)<=dif*.001)add(type,x,y);continue}
+  const scale=Math.max(1,Math.abs(x)), noise=Number.EPSILON*128*(Math.abs(y)/scale+(Number.isFinite(L[1])?Math.abs(L[1]):0)+(Number.isFinite(R[1])?Math.abs(R[1]):0))/(test===3?scale:1);
+  if(!Number.isFinite(L[test-1])||!Number.isFinite(R[test-1])||!(L[test-1]<-noise&&R[test-1]>noise||L[test-1]>noise&&R[test-1]<-noise))continue;
+  if(test===2){add(L[1]<0?'min':'max',x,y);if(Math.abs(y)<=dif*1e-5)add('zero',x,y)}else add(type,x,y);
+ }}
+ if(!exact)scan(1,'zero');scan(2,'turn');scan(3,'inf');
+ // Handle a cusp or a zero derivative exactly at a sample where the derivative is undefined.
+ for(let i=1;i<n;i++){const [x,y,d]=data[i];if(!Number.isFinite(y)||Number.isFinite(d))continue;const e=step*.001,L=jet(tree,x-e),R=jet(tree,x+e);if(![L[0],R[0],L[1],R[1]].every(Number.isFinite))continue;if(Math.max(Math.abs(evalAt(x-e/10)-y),Math.abs(evalAt(x+e/10)-y))>Math.max(Math.abs(L[0]-y),Math.abs(R[0]-y))*.75)continue;if(L[1]<0&&R[1]>0)add('min',x,y);if(L[1]>0&&R[1]<0)add('max',x,y);if(y===0)add('zero',x,y)}
+ if(D)for(const [a,b,l,r] of D){for(const [x,closed,s] of [[a,l,1],[b,r,-1]]){if(!closed||x<lo||x>hi)continue;let y=evalAt(x);if(!Number.isFinite(y))continue;if(y===0)add('zero',x,y);const q=evalAt(x+s*Math.min(step*.001,(b-a)*.01));if(q>y)add('min',x,y);if(q<y)add('max',x,y)}}
+ return {points:points.sort((a,b)=>a.x-b.x),flat};
+}
+const canvas=$('graph'),ctx=canvas.getContext('2d'), reduced=matchMedia('(prefers-reduced-motion: reduce)');
+const initial={x:0,y:0,sx:6,sy:5};let view={...initial},tree,D,info,curves=[],marks=[],targets=[],W=0,H=0,anim,drag=null,reportTimer,hover=null,locked=null,panMode=false;
+const px=x=>W*(.5+(x-view.x)/(2*view.sx)),py=y=>H*(.5-(y-view.y)/(2*view.sy));
+const fromX=x=>view.x+2*view.sx*(x/W-.5),fromY=y=>view.y-2*view.sy*(y/H-.5);
+function ticks(span,size){const t=span*73/size,b=10**Math.floor(Math.log10(t)),s=t/b;return (s<=1?1:s<=2?2:s<=5?5:10)*b}
+function prepare(){curves=[];let part=[],prev=null;
+ function add(x){const y=evalAt(x),p=py(y);if(!Number.isFinite(p)||Math.abs(p)>H*100){if(part.length)curves.push(part);part=[];prev=null;return}
+ let disconnect=false;if(prev){const m=py(evalAt((prev.x+x)/2));if(!Number.isFinite(m)||(D&&!D.some(([a,b,l,r])=>(prev.x>a||l&&prev.x===a)&&(x<b||r&&x===b)))||Math.abs(m-(p+prev.p)/2)>Math.max(H*.065,Math.abs(p-prev.p)*.65))disconnect=true}
+ if(disconnect){if(part.length)curves.push(part);part=[]}part.push([px(x),p]);prev={x,p};}
+ const N=Math.ceil(Math.max(W*1.35,300)), extras=(D??[]).flatMap(([a,b,l,r])=>[...(l?[a]:[]),...(r?[b]:[])]).filter(x=>x>=fromX(0)&&x<=fromX(W));let ii=0;extras.sort((a,b)=>a-b);
+ for(let i=0;i<=N;i++){const x=fromX(i*W/N);while(ii<extras.length&&extras[ii]<=x)add(extras[ii++]);add(x)}if(part.length)curves.push(part);
+}
+const dots={zero:'#a7ccff',inf:'#d6b4ff',min:'#ffe191',max:'#ffe191',y0:'#ff8a4c'};
+const names={zero:'ریشه',inf:'نقطهٔ عطف',min:'کمینهٔ محلی',max:'بیشینهٔ محلی',y0:'عرض از مبدأ'};
+const tip=$('tip');
+function buildTargets(y0){
+ targets=[];
+ const inputs=Number.isFinite(y0)?[...marks,{type:'y0',x:0,y:y0}]:marks;
+ for(const m of inputs){const x=px(m.x),y=py(m.y);if(x<0||x>W||y<0||y>H)continue;
+  const same=targets.find(p=>Math.abs(p.x-x)<.0001&&Math.abs(p.y-y)<.0001);
+  if(same){if(!same.types.includes(m.type))same.types.push(m.type);if(m.type==='zero')same.valueY=0;continue}
+  targets.push({x,y,types:[m.type],valueX:m.x,valueY:m.type==='zero'?0:m.y});
+ }
+ targets.sort((a,b)=>a.x-b.x||a.y-b.y);
+ $('prev-point').disabled=$('next-point').disabled=targets.length===0;
+}
+function closest(x,y,radius){let best=null,limit=radius**2;for(const p of targets){const dist=(p.x-x)**2+(p.y-y)**2;if(dist<limit){best=p;limit=dist}}return best}
+function titleOf(p){return p.types.slice().sort((a,b)=>['min','max','inf','zero','y0'].indexOf(a)-['min','max','inf','zero','y0'].indexOf(b)).map(t=>names[t]).join(' · ')}
+function colorOf(p){return dots[p.types.find(t=>t==='min'||t==='max')??p.types.find(t=>t==='inf')??p.types[0]]}
+function positionTip(probe,selected){
+ canvas.classList.toggle('snapped',!!selected);tip.hidden=!probe;if(!probe)return;
+ tip.classList.toggle('selected',!!selected);
+ const x=selected?selected.valueX:fromX(probe.x),y=selected?selected.valueY:evalAt(x);
+ $('tip-name').textContent=selected?titleOf(selected):'';
+ $('tip-x').textContent=`x ${selected?'≈':'='} ${fmt(x)}`;$('tip-y').textContent=`y ${selected?'≈':'='} ${Number.isFinite(y)?fmt(y):'—'}`;
+ if(selected)tip.style.setProperty('--marker',colorOf(selected));
+ const w=tip.offsetWidth,h=tip.offsetHeight,gap=selected?16:12;
+ tip.style.left=`${Math.max(8,Math.min(W-w-8,probe.x-w/2))}px`;
+ tip.style.top=`${Math.max(8,Math.min(H-h-8,probe.y>=h+gap+8?probe.y-h-gap:probe.y+gap))}px`;
+}
+function inspect(){const selected=hover?closest(hover.x,hover.y,20):locked;positionTip(selected??hover,selected);cancelAnimationFrame(anim);paint()}
+function pin(p){locked=p;hover=null;$('point-status').textContent=p?`${titleOf(p)}: ${point(p.valueX,p.valueY)}`:'';inspect()}
+function stepPoint(direction){if(!targets.length)return;const i=targets.indexOf(locked);pin(targets[(i<0?(direction>0?0:targets.length-1):(i+direction+targets.length)%targets.length)])}
+function paint(progress=1){ctx.clearRect(0,0,W,H);const X=px(0),Y=py(0);const line=(a,b,c,d)=>{ctx.beginPath();ctx.moveTo(a,b);ctx.lineTo(c,d);ctx.stroke()};ctx.font='11px monospace';ctx.fillStyle='#b6b6be';ctx.lineWidth=1;ctx.strokeStyle='#26272b';
+ const a=ticks(view.sx*2,W),b=ticks(view.sy*2,H);const yText=Math.min(H-6,Math.max(13,Y+15)),xText=Math.min(W-51,Math.max(5,X+6));
+ for(let i=Math.ceil(fromX(0)/a);i<=Math.floor(fromX(W)/a);i++){const x=px(i*a);line(x,0,x,H);if(i!==0&&x<W-15&&x>5)ctx.fillText(fmt(i*a),x+3,yText)}
+ for(let i=Math.ceil(fromY(H)/b);i<=Math.floor(fromY(0)/b);i++){const y=py(i*b);line(0,y,W,y);if(i!==0&&y>10&&y<H-5)ctx.fillText(fmt(i*b),xText,y-3)}
+ ctx.strokeStyle='#666771';line(X,0,X,H);line(0,Y,W,Y);if(X>=0&&X<W&&Y>=0&&Y<H)ctx.fillText('0',xText,yText);ctx.fillStyle='#d4d4da';ctx.fillText('x',W-12,Math.max(12,Math.min(H-7,Y-6)));ctx.fillText('y',Math.max(4,Math.min(W-12,X-11)),12);
+ ctx.save();ctx.beginPath();ctx.rect(0,0,W*progress,H);ctx.clip();ctx.strokeStyle='#ff8a4c';ctx.fillStyle='#ff8a4c';ctx.shadowColor='#ff6c2455';ctx.shadowBlur=8;ctx.lineWidth=2.3;ctx.lineJoin='round';ctx.lineCap='round';for(const part of curves){ctx.beginPath();ctx.moveTo(...part[0]);if(part.length===1){ctx.arc(...part[0],2,0,2*PI);ctx.fill()}else{for(let i=1;i<part.length;i++)ctx.lineTo(...part[i]);ctx.stroke()}}ctx.shadowBlur=0;
+ for(const mark of targets){const {x,y}=mark;ctx.fillStyle=colorOf(mark);ctx.strokeStyle='#111214';ctx.lineWidth=1.4;ctx.beginPath();ctx.arc(x,y,mark.types[0]==='y0'?3.5:5,0,2*PI);ctx.fill();ctx.stroke()}
+ ctx.restore();if(progress===1&&!drag){const selected=hover?closest(hover.x,hover.y,20):locked, probe=selected??hover;if(!probe)return;const {x,y}=probe,f=selected?selected.valueY:evalAt(fromX(x)), h=selected?y:py(f);
+  ctx.setLineDash([4,4]);ctx.lineWidth=1;ctx.strokeStyle=selected?'#d1d1da9e':'#b6b6be55';line(x,0,x,H);line(0,y,W,y);ctx.setLineDash([]);
+  if(selected){const color=colorOf(selected);ctx.beginPath();ctx.arc(x,y,11,0,2*PI);ctx.fillStyle='#111214e6';ctx.fill();ctx.strokeStyle=color;ctx.lineWidth=1.6;ctx.stroke()}
+  if(Number.isFinite(h)&&h>=0&&h<=H){ctx.fillStyle=selected?colorOf(selected):'#ff8a4c';ctx.beginPath();ctx.arc(x,h,selected?5:3,0,2*PI);ctx.fill()}}
+}
+const unknown='به‌صورت تحلیلی تعیین نشد';
+function show(){const lo=fromX(0),hi=fromX(W),result=samples(lo,hi,D,info);marks=result.points;function list(type){let p=marks.filter(m=>m.type===type);if(type==='zero'&&result.flat)return 'تمام نقاطِ دامنه در این نما';if(!p.length)return 'در این بازه تشخیص داده نشد';return p.slice(0,7).map(m=>type==='zero'?fmt(m.x):point(m.x,m.y)).join(' ؛ ')+(p.length>7?' …':'')}
+ let domainText=D?range(D):unknown;
+ if(!D&&tree.k==='tan'){const p=poly(tree.a);if(p?.length===2)domainText=`ℝ ∖ { (π/2 + kπ − (${fmt(p[0])})) / (${fmt(p[1])}) : k ∈ ℤ }`}
+ const y=evalAt(0);buildTargets(y);const rows=[['دامنه',domainText],['برد',info.R?(info.approx?'≈ ':'')+range(info.R):unknown],['کمینهٔ سراسری',info.min??unknown],['بیشینهٔ سراسری',info.max??unknown],['عرض از مبدأ',Number.isFinite(y)?point(0,y):'تعریف نشده یا خارج از دقت عددی'],['ریشه‌ها ≈',list('zero')],['کمینهٔ محلی ≈',list('min')],['بیشینهٔ محلی ≈',list('max')],['نقاط عطف ≈',list('inf')]];
+ $('results').replaceChildren(...rows.map(([label,value])=>{const div=document.createElement('div'),dt=document.createElement('dt'),dd=document.createElement('dd');div.className='row';dt.textContent=label;dd.textContent=value;dd.dir=/[\u0600-\u06ff]/.test(value.replace(/؛/g,''))?'rtl':'ltr';div.append(dt,dd);return div}));
+}
+function refresh({animate=false,defer=false}={}){if(!tree||!W)return;cancelAnimationFrame(anim);clearTimeout(reportTimer);hover=null;locked=null;positionTip(null,null);$('point-status').textContent='';$('window-label').textContent=`بازهٔ افقی: ${fmt(fromX(0))} تا ${fmt(fromX(W))}`;prepare();if(defer){marks=[];targets=[];$('prev-point').disabled=$('next-point').disabled=true;reportTimer=setTimeout(()=>{show();paint()},120)}else show();if(animate&&!reduced.matches){let start;const frame=t=>{start??=t;let p=Math.min(1,(t-start)/560);paint(1-(1-p)**3);if(p<1)anim=requestAnimationFrame(frame)};anim=requestAnimationFrame(frame)}else paint()}
+function resize(){const rect=canvas.getBoundingClientRect();W=rect.width;H=rect.height;if(!W||!H)return;const d=Math.min(2.5,devicePixelRatio||1);canvas.width=Math.round(W*d);canvas.height=Math.round(H*d);ctx.setTransform(canvas.width/W,0,0,canvas.height/H,0,0);refresh()}
+function submit(){const text=$('formula').value.replace(/^\s*f\s*\(\s*x\s*\)\s*=\s*/i,'');try{const next=parse(text);tree=next;D=domain(tree);info=globalInfo(tree,D);$('err').hidden=true;$('formula').removeAttribute('aria-invalid');view={...initial};refresh({animate:true});document.querySelectorAll('[data-value]').forEach(el=>el.classList.toggle('active',el.dataset.value===text.trim()));const panel=$('results');panel.classList.remove('in');void panel.offsetWidth;panel.classList.add('in')}catch(e){$('err').textContent=e.message;$('err').hidden=false;$('formula').setAttribute('aria-invalid','true');return false}}
+$('help-link').addEventListener('click',()=>{$('help').open=true});
+$('form').addEventListener('submit',e=>{e.preventDefault();if(submit()!==false&&matchMedia('(pointer: coarse)').matches)$('formula').blur()});document.querySelectorAll('[data-value]').forEach(el=>el.addEventListener('click',()=>{$('formula').value=el.dataset.value;submit()}));
+function zoom(f){if(view.sx*f<1e-5||view.sx*f>1e6)return;view.sx*=f;view.sy*=f;refresh()}
+$('in').onclick=()=>zoom(.77);$('out').onclick=()=>zoom(1/.77);$('reset').onclick=()=>{view={...initial};refresh({animate:true})};
+$('prev-point').onclick=()=>stepPoint(-1);$('next-point').onclick=()=>stepPoint(1);
+$('pan').onclick=()=>{panMode=!panMode;$('pan').setAttribute('aria-pressed',String(panMode));canvas.classList.toggle('pan-on',panMode);$('touch-hint').textContent=panMode?'جابه‌جایی روشن است؛ نمودار را بکش. برای پیمایش صفحه از بیرون نمودار بکش یا این حالت را خاموش کن.':'نزدیک یک نقطه بزن؛ برای کشیدن نمودار، «جابه‌جایی» را روشن کن.'};
+canvas.addEventListener('keydown',e=>{const k=e.key;if(k==='Escape'){pin(null);return}if(k==='+'||k==='-'){zoom(k==='+'?.77:1/.77);e.preventDefault();return}if(!['ArrowLeft','ArrowRight','ArrowUp','ArrowDown'].includes(k))return;e.preventDefault();view.x+=({ArrowLeft:-1,ArrowRight:1}[k]??0)*view.sx*.22;view.y+=({ArrowDown:-1,ArrowUp:1}[k]??0)*view.sy*.22;refresh()});
+const pointer=e=>{const r=canvas.getBoundingClientRect();return {x:e.clientX-r.left,y:e.clientY-r.top}};
+canvas.addEventListener('pointerdown',e=>{if(!tree||!e.isPrimary||e.button!==0)return;
+ drag={id:e.pointerId,x:e.clientX,y:e.clientY,vx:view.x,vy:view.y,canPan:e.pointerType==='mouse'||panMode, moved:false};canvas.setPointerCapture(e.pointerId);
+});
+canvas.addEventListener('pointermove',e=>{if(drag?.id===e.pointerId){const dx=e.clientX-drag.x,dy=e.clientY-drag.y;if(!drag.moved&&Math.hypot(dx,dy)<(e.pointerType==='mouse'?4:9))return;drag.moved=true;if(!drag.canPan)return;canvas.classList.add('drag');view.x=drag.vx-dx/W*2*view.sx;view.y=drag.vy+dy/H*2*view.sy;refresh({defer:true});return}
+ if(!tree||e.pointerType==='touch'||drag)return;hover=pointer(e);inspect();
+});
+function end(e){if(drag?.id!==e.pointerId)return;const {moved,canPan}=drag;drag=null;canvas.classList.remove('drag');if(moved&&canPan){refresh();return}if(e.type!=='pointerup'||moved){inspect();return}const {x,y}=pointer(e), hit=closest(x,y,e.pointerType==='mouse'?20:33);pin(hit===locked?null:hit)}
+canvas.addEventListener('pointerup',end);canvas.addEventListener('pointercancel',end);canvas.addEventListener('lostpointercapture',end);
+canvas.addEventListener('pointerleave',()=>{if(!drag&&tree){hover=null;inspect()}});
+resize();submit();new ResizeObserver(resize).observe(canvas);
+</script>
+</body></html>
